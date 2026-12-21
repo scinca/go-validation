@@ -21,8 +21,11 @@ func (pr *propertyRuleImpl[T, P]) validate(instance T) []ValidationError {
 	value := pr.selector(instance)
 
 	for _, r := range pr.rules {
-		if err := r.check(value); err != nil {
-			errors = append(errors, *err)
+		if !r.check(value) {
+			errors = append(errors, ValidationError{
+				Message:  r.message,
+				Property: pr.key,
+			})
 		}
 	}
 
