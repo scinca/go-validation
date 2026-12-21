@@ -5,6 +5,11 @@ type ValidationError struct {
 	Errors       []string
 }
 
-func (ve *ValidationError) AddError(error string) {
-	ve.Errors = append(ve.Errors)
+type ProblemDetails struct {
+	Type     string `json:"type"`
+	Title    string
+	Status   int
+	Detail   string
+	Instance string
+	Errors   []ValidationError // TODO Properly serialize to "PropertyName": [errors]
 }
