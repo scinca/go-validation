@@ -6,7 +6,7 @@ type SliceRuleBuilder[T any, P ~[]E, E any] struct {
 	*RuleBuilder[T, P]
 }
 
-func RuleForSlice[T any, P ~[]E, E any](v *Validator[T], name string, selector Selector[T, P]) *SliceRuleBuilder[T, P, E] {
+func (v *Validator[T]) RuleForSlice[P ~[]E, E any](name string, selector Selector[T, P]) *SliceRuleBuilder[T, P, E] {
 	return &SliceRuleBuilder[T, P, E]{
 		RuleBuilder: RuleFor(v, name, selector),
 	}
