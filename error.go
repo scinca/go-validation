@@ -1,8 +1,16 @@
 package validation
 
+type ValidationResult struct {
+	errors []ValidationError
+}
+
 type ValidationError struct {
-	Detail  string `json:"detail"`
-	Pointer string `json:"pointer"`
+	Message  string `json:"detail"`
+	Property string `json:"pointer"`
+}
+
+func (vr *ValidationResult) IsValid() bool {
+	return len(vr.errors) == 0
 }
 
 type ProblemDetails struct {
