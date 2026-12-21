@@ -1,6 +1,8 @@
 package validation
 
-import "slices"
+import (
+	"slices"
+)
 
 type Validator[T any] struct {
 	propertyRules []propertyRule[T]
