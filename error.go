@@ -1,7 +1,7 @@
 package validation
 
 type ValidationResult struct {
-	errors []ValidationError
+	Errors []ValidationError
 }
 
 type ValidationError struct {
@@ -10,7 +10,7 @@ type ValidationError struct {
 }
 
 func (vr *ValidationResult) IsValid() bool {
-	return len(vr.errors) == 0
+	return len(vr.Errors) == 0
 }
 
 type ProblemDetails struct {
