@@ -6,13 +6,11 @@ type Validator[T any] struct {
 	propertyRules []propertyRule[T]
 }
 
-func (b *Validator[T]) Validate(input T) ValidationResult {
+func (v *Validator[T]) Validate(input T) ValidationResult {
 	result := ValidationResult{}
 
-	for _, property := range b.propertyRules {
-		if err := property.validate(input); err != nil {
-			result.errors = slices.Concat(result.errors, err)
-		}
+	for _, rule := range v.propertyRules {
+		result.Errors = slices.Concat(result.Errors, rule.validate(input))
 	}
 	return result
 }
