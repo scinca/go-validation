@@ -22,7 +22,7 @@ func (b *SliceRuleBuilder[T, P, E]) MinLength(min int) *SliceRuleBuilder[T, P, E
 		check: func(value P) bool {
 			return len(value) >= min
 		},
-		message: fmt.Sprintf("Must contain at least %d elements", min),
+		message: fmt.Sprintf("%s must contain at least %d elements", b.rule.key, min),
 	})
 
 	return b
