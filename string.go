@@ -9,3 +9,8 @@ func (v *Validator[T]) RuleForString[P ~string](name string, selector Selector[T
 		RuleBuilder: v.RuleFor(name, selector),
 	}
 }
+
+func (b *StringRuleBuilder[T, P]) Must(predicate func(P) bool) *StringRuleBuilder[T, P] {
+	b.RuleBuilder.Must(predicate)
+	return b
+}
