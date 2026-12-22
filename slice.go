@@ -8,7 +8,7 @@ type SliceRuleBuilder[T any, P ~[]E, E any] struct {
 
 func (v *Validator[T]) RuleForSlice[P ~[]E, E any](name string, selector Selector[T, P]) *SliceRuleBuilder[T, P, E] {
 	return &SliceRuleBuilder[T, P, E]{
-		RuleBuilder: RuleFor(v, name, selector),
+		RuleBuilder: v.RuleFor(name, selector),
 	}
 }
 

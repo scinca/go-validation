@@ -25,7 +25,7 @@ type Selector[T any, P any] func(T) P
 // RuleFor is the base which creates a RuleBuilder that collects and chains all individual rules.
 // This is the most basic `any`version. If you need special properties or checks then a more special builder is required (eg. Slice)
 // Since go currently does not offer a way to have methods with generic constraints on it's receivers eg: RuleFor[P ~[]E, E any]
-func RuleFor[T any, P any](v *Validator[T], name string, selector Selector[T, P]) *RuleBuilder[T, P] {
+func (v *Validator[T]) RuleFor[P any](name string, selector Selector[T, P]) *RuleBuilder[T, P] {
 	rule := &propertyRuleImpl[T, P]{
 		key:      name,
 		selector: selector,
